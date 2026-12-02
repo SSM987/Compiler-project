@@ -1,0 +1,550 @@
+{
+  "type": "Program",
+  "declarations": [
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "limit",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "primes",
+      "array_size": {
+        "type": "Literal",
+        "literal_type": "int",
+        "value": 50,
+        "raw": "50"
+      },
+      "initializer": null
+    },
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "found",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "isPrime",
+      "return_type": "bool",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "n"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "IfStatement",
+            "condition": {
+              "type": "BinaryExpression",
+              "operator": "<",
+              "left": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "right": {
+                "type": "Literal",
+                "literal_type": "int",
+                "value": 2,
+                "raw": "2"
+              }
+            },
+            "then_block": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "ReturnStatement",
+                  "value": {
+                    "type": "Literal",
+                    "literal_type": "bool",
+                    "value": false,
+                    "raw": "false"
+                  }
+                }
+              ]
+            },
+            "elif_branches": [],
+            "else_block": null
+          },
+          {
+            "type": "VariableDeclaration",
+            "var_type": "int",
+            "name": "d",
+            "array_size": null,
+            "initializer": null
+          },
+          {
+            "type": "ForStatement",
+            "initializer": {
+              "type": "Assignment",
+              "target": {
+                "type": "Identifier",
+                "name": "d"
+              },
+              "value": {
+                "type": "Literal",
+                "literal_type": "int",
+                "value": 2,
+                "raw": "2"
+              }
+            },
+            "condition": {
+              "type": "BinaryExpression",
+              "operator": "<=",
+              "left": {
+                "type": "BinaryExpression",
+                "operator": "*",
+                "left": {
+                  "type": "Identifier",
+                  "name": "d"
+                },
+                "right": {
+                  "type": "Identifier",
+                  "name": "d"
+                }
+              },
+              "right": {
+                "type": "Identifier",
+                "name": "n"
+              }
+            },
+            "update": {
+              "type": "Assignment",
+              "target": {
+                "type": "Identifier",
+                "name": "d"
+              },
+              "value": {
+                "type": "BinaryExpression",
+                "operator": "+",
+                "left": {
+                  "type": "Identifier",
+                  "name": "d"
+                },
+                "right": {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 1,
+                  "raw": "1"
+                }
+              }
+            },
+            "body": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "IfStatement",
+                  "condition": {
+                    "type": "BinaryExpression",
+                    "operator": "==",
+                    "left": {
+                      "type": "BinaryExpression",
+                      "operator": "%",
+                      "left": {
+                        "type": "Identifier",
+                        "name": "n"
+                      },
+                      "right": {
+                        "type": "Identifier",
+                        "name": "d"
+                      }
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "literal_type": "int",
+                      "value": 0,
+                      "raw": "0"
+                    }
+                  },
+                  "then_block": {
+                    "type": "Block",
+                    "statements": [
+                      {
+                        "type": "ReturnStatement",
+                        "value": {
+                          "type": "Literal",
+                          "literal_type": "bool",
+                          "value": false,
+                          "raw": "false"
+                        }
+                      }
+                    ]
+                  },
+                  "elif_branches": [],
+                  "else_block": null
+                }
+              ]
+            }
+          },
+          {
+            "type": "ReturnStatement",
+            "value": {
+              "type": "Literal",
+              "literal_type": "bool",
+              "value": true,
+              "raw": "true"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "max",
+      "return_type": "int",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "a"
+        },
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "b"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "IfStatement",
+            "condition": {
+              "type": "BinaryExpression",
+              "operator": ">",
+              "left": {
+                "type": "Identifier",
+                "name": "a"
+              },
+              "right": {
+                "type": "Identifier",
+                "name": "b"
+              }
+            },
+            "then_block": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "ReturnStatement",
+                  "value": {
+                    "type": "Identifier",
+                    "name": "a"
+                  }
+                }
+              ]
+            },
+            "elif_branches": [],
+            "else_block": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "ReturnStatement",
+                  "value": {
+                    "type": "Identifier",
+                    "name": "b"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "collect",
+      "return_type": "void",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "upTo"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "VariableDeclaration",
+            "var_type": "int",
+            "name": "n",
+            "array_size": null,
+            "initializer": null
+          },
+          {
+            "type": "Assignment",
+            "target": {
+              "type": "Identifier",
+              "name": "found"
+            },
+            "value": {
+              "type": "Literal",
+              "literal_type": "int",
+              "value": 0,
+              "raw": "0"
+            }
+          },
+          {
+            "type": "ForStatement",
+            "initializer": {
+              "type": "Assignment",
+              "target": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "value": {
+                "type": "Literal",
+                "literal_type": "int",
+                "value": 2,
+                "raw": "2"
+              }
+            },
+            "condition": {
+              "type": "BinaryExpression",
+              "operator": "<=",
+              "left": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "right": {
+                "type": "Identifier",
+                "name": "upTo"
+              }
+            },
+            "update": {
+              "type": "Assignment",
+              "target": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "value": {
+                "type": "BinaryExpression",
+                "operator": "+",
+                "left": {
+                  "type": "Identifier",
+                  "name": "n"
+                },
+                "right": {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 1,
+                  "raw": "1"
+                }
+              }
+            },
+            "body": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "IfStatement",
+                  "condition": {
+                    "type": "FunctionCall",
+                    "name": "isPrime",
+                    "arguments": [
+                      {
+                        "type": "Identifier",
+                        "name": "n"
+                      }
+                    ]
+                  },
+                  "then_block": {
+                    "type": "Block",
+                    "statements": [
+                      {
+                        "type": "Assignment",
+                        "target": {
+                          "type": "ArrayAccess",
+                          "name": "primes",
+                          "index": {
+                            "type": "Identifier",
+                            "name": "found"
+                          }
+                        },
+                        "value": {
+                          "type": "Identifier",
+                          "name": "n"
+                        }
+                      },
+                      {
+                        "type": "Assignment",
+                        "target": {
+                          "type": "Identifier",
+                          "name": "found"
+                        },
+                        "value": {
+                          "type": "BinaryExpression",
+                          "operator": "+",
+                          "left": {
+                            "type": "Identifier",
+                            "name": "found"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "literal_type": "int",
+                            "value": 1,
+                            "raw": "1"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "elif_branches": [],
+                  "else_block": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "main",
+      "return_type": "void",
+      "parameters": [],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "Literal",
+              "literal_type": "string",
+              "value": "Enter a limit:",
+              "raw": "\"Enter a limit:\""
+            }
+          },
+          {
+            "type": "InputStatement",
+            "target": {
+              "type": "Identifier",
+              "name": "limit"
+            }
+          },
+          {
+            "type": "ExpressionStatement",
+            "expression": {
+              "type": "FunctionCall",
+              "name": "collect",
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "limit"
+                }
+              ]
+            }
+          },
+          {
+            "type": "VariableDeclaration",
+            "var_type": "int",
+            "name": "best",
+            "array_size": null,
+            "initializer": null
+          },
+          {
+            "type": "Assignment",
+            "target": {
+              "type": "Identifier",
+              "name": "best"
+            },
+            "value": {
+              "type": "Literal",
+              "literal_type": "int",
+              "value": 0,
+              "raw": "0"
+            }
+          },
+          {
+            "type": "ForeachStatement",
+            "item_type": "int",
+            "variable": "p",
+            "collection": {
+              "type": "Identifier",
+              "name": "primes"
+            },
+            "body": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "Assignment",
+                  "target": {
+                    "type": "Identifier",
+                    "name": "best"
+                  },
+                  "value": {
+                    "type": "FunctionCall",
+                    "name": "max",
+                    "arguments": [
+                      {
+                        "type": "Identifier",
+                        "name": "best"
+                      },
+                      {
+                        "type": "Identifier",
+                        "name": "p"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "Literal",
+              "literal_type": "string",
+              "value": "largest prime found:",
+              "raw": "\"largest prime found:\""
+            }
+          },
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "Identifier",
+              "name": "best"
+            }
+          },
+          {
+            "type": "Block",
+            "statements": [
+              {
+                "type": "VariableDeclaration",
+                "var_type": "int",
+                "name": "scoped",
+                "array_size": null,
+                "initializer": null
+              },
+              {
+                "type": "Assignment",
+                "target": {
+                  "type": "Identifier",
+                  "name": "scoped"
+                },
+                "value": {
+                  "type": "Identifier",
+                  "name": "found"
+                }
+              },
+              {
+                "type": "PrintStatement",
+                "expression": {
+                  "type": "Identifier",
+                  "name": "scoped"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

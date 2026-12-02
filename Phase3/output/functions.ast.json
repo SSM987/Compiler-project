@@ -1,0 +1,277 @@
+{
+  "type": "Program",
+  "declarations": [
+    {
+      "type": "FunctionDeclaration",
+      "name": "add",
+      "return_type": "int",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "a"
+        },
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "b"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "ReturnStatement",
+            "value": {
+              "type": "BinaryExpression",
+              "operator": "+",
+              "left": {
+                "type": "Identifier",
+                "name": "a"
+              },
+              "right": {
+                "type": "Identifier",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "average",
+      "return_type": "float",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "a"
+        },
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "b"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "ReturnStatement",
+            "value": {
+              "type": "BinaryExpression",
+              "operator": "/",
+              "left": {
+                "type": "FunctionCall",
+                "name": "add",
+                "arguments": [
+                  {
+                    "type": "Identifier",
+                    "name": "a"
+                  },
+                  {
+                    "type": "Identifier",
+                    "name": "b"
+                  }
+                ]
+              },
+              "right": {
+                "type": "Literal",
+                "literal_type": "float",
+                "value": 2.0,
+                "raw": "2.0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "factorial",
+      "return_type": "int",
+      "parameters": [
+        {
+          "type": "Parameter",
+          "param_type": "int",
+          "name": "n"
+        }
+      ],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "IfStatement",
+            "condition": {
+              "type": "BinaryExpression",
+              "operator": "<=",
+              "left": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "right": {
+                "type": "Literal",
+                "literal_type": "int",
+                "value": 1,
+                "raw": "1"
+              }
+            },
+            "then_block": {
+              "type": "Block",
+              "statements": [
+                {
+                  "type": "ReturnStatement",
+                  "value": {
+                    "type": "Literal",
+                    "literal_type": "int",
+                    "value": 1,
+                    "raw": "1"
+                  }
+                }
+              ]
+            },
+            "elif_branches": [],
+            "else_block": null
+          },
+          {
+            "type": "ReturnStatement",
+            "value": {
+              "type": "BinaryExpression",
+              "operator": "*",
+              "left": {
+                "type": "Identifier",
+                "name": "n"
+              },
+              "right": {
+                "type": "FunctionCall",
+                "name": "factorial",
+                "arguments": [
+                  {
+                    "type": "BinaryExpression",
+                    "operator": "-",
+                    "left": {
+                      "type": "Identifier",
+                      "name": "n"
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "literal_type": "int",
+                      "value": 1,
+                      "raw": "1"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "greet",
+      "return_type": "void",
+      "parameters": [],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "Literal",
+              "literal_type": "string",
+              "value": "hello from NovaScript+",
+              "raw": "\"hello from NovaScript+\""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "main",
+      "return_type": "void",
+      "parameters": [],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "VariableDeclaration",
+            "var_type": "int",
+            "name": "x",
+            "array_size": null,
+            "initializer": null
+          },
+          {
+            "type": "Assignment",
+            "target": {
+              "type": "Identifier",
+              "name": "x"
+            },
+            "value": {
+              "type": "FunctionCall",
+              "name": "add",
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 3,
+                  "raw": "3"
+                },
+                {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 4,
+                  "raw": "4"
+                }
+              ]
+            }
+          },
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "FunctionCall",
+              "name": "factorial",
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "name": "x"
+                }
+              ]
+            }
+          },
+          {
+            "type": "PrintStatement",
+            "expression": {
+              "type": "FunctionCall",
+              "name": "average",
+              "arguments": [
+                {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 10,
+                  "raw": "10"
+                },
+                {
+                  "type": "Literal",
+                  "literal_type": "int",
+                  "value": 20,
+                  "raw": "20"
+                }
+              ]
+            }
+          },
+          {
+            "type": "ExpressionStatement",
+            "expression": {
+              "type": "FunctionCall",
+              "name": "greet",
+              "arguments": []
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
