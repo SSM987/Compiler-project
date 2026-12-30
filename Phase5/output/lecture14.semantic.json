@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "type_checks": [
+    {
+      "line": 8,
+      "column": 13,
+      "rule": "operator *",
+      "code": "c * d",
+      "expected": "int/float operands",
+      "found": "int * int",
+      "status": "OK",
+      "scope": "global > function main"
+    },
+    {
+      "line": 8,
+      "column": 9,
+      "rule": "operator +",
+      "code": "b + c * d",
+      "expected": "int/float operands",
+      "found": "int + int",
+      "status": "OK",
+      "scope": "global > function main"
+    },
+    {
+      "line": 8,
+      "column": 5,
+      "rule": "assignment",
+      "code": "a = b + c * d",
+      "expected": "int",
+      "found": "int",
+      "status": "OK",
+      "scope": "global > function main"
+    }
+  ]
+}

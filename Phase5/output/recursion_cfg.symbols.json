@@ -1,0 +1,110 @@
+{
+  "scope": "global",
+  "kind": "global",
+  "level": 0,
+  "line": 1,
+  "symbols": [
+    {
+      "name": "fib",
+      "kind": "function",
+      "type": "int",
+      "line": 2,
+      "column": 1,
+      "uses": 3,
+      "parameters": [
+        {
+          "type": "int",
+          "name": "n"
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "type": "void",
+      "line": 9,
+      "column": 1,
+      "uses": 0,
+      "parameters": []
+    }
+  ],
+  "children": [
+    {
+      "scope": "function fib",
+      "kind": "function",
+      "level": 1,
+      "line": 2,
+      "symbols": [
+        {
+          "name": "n",
+          "kind": "parameter",
+          "type": "int",
+          "line": 2,
+          "column": 14,
+          "uses": 4
+        }
+      ],
+      "children": [
+        {
+          "scope": "if (line 3)",
+          "kind": "block",
+          "level": 2,
+          "line": 3,
+          "symbols": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "scope": "function main",
+      "kind": "function",
+      "level": 1,
+      "line": 9,
+      "symbols": [
+        {
+          "name": "i",
+          "kind": "variable",
+          "type": "int",
+          "line": 10,
+          "column": 5,
+          "uses": 7
+        }
+      ],
+      "children": [
+        {
+          "scope": "while (line 12)",
+          "kind": "block",
+          "level": 2,
+          "line": 12,
+          "symbols": [],
+          "children": [
+            {
+              "scope": "if (line 14)",
+              "kind": "block",
+              "level": 3,
+              "line": 14,
+              "symbols": [],
+              "children": []
+            },
+            {
+              "scope": "elif (line 16)",
+              "kind": "block",
+              "level": 3,
+              "line": 16,
+              "symbols": [],
+              "children": []
+            },
+            {
+              "scope": "else (line 18)",
+              "kind": "block",
+              "level": 3,
+              "line": 18,
+              "symbols": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

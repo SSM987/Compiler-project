@@ -1,0 +1,77 @@
+{
+  "type": "Program",
+  "declarations": [
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "a",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "b",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "c",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "VariableDeclaration",
+      "var_type": "int",
+      "name": "d",
+      "array_size": null,
+      "initializer": null
+    },
+    {
+      "type": "FunctionDeclaration",
+      "name": "main",
+      "return_type": "void",
+      "parameters": [],
+      "body": {
+        "type": "Block",
+        "statements": [
+          {
+            "type": "Assignment",
+            "target": {
+              "type": "Identifier",
+              "name": "a",
+              "inferred_type": "int"
+            },
+            "value": {
+              "type": "BinaryExpression",
+              "operator": "+",
+              "left": {
+                "type": "Identifier",
+                "name": "b",
+                "inferred_type": "int"
+              },
+              "right": {
+                "type": "BinaryExpression",
+                "operator": "*",
+                "left": {
+                  "type": "Identifier",
+                  "name": "c",
+                  "inferred_type": "int"
+                },
+                "right": {
+                  "type": "Identifier",
+                  "name": "d",
+                  "inferred_type": "int"
+                },
+                "inferred_type": "int"
+              },
+              "inferred_type": "int"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

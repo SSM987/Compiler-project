@@ -1,0 +1,89 @@
+digraph CFG {
+  node [shape=box, fontname="Consolas", fontsize=10];
+  edge [fontname="Consolas", fontsize=9];
+  B1 [label="B1\l  1: (:=, #3, 505, )\l  2: (JP, 52, , )\l"];
+  B2 [label="B2\l  3: (HALT, , , )\l"];
+  subgraph "cluster_isPrime" {
+    label="function isPrime";
+    color="#8c959f";
+    B3 [label="B3\l  4: (<, 152, #2, 506)\l  5: (JPF, 506, 8, )\l"];
+    B4 [label="B4\l  6: (:=, #false, 501, )\l  7: (JP, @500, , )\l"];
+    B5 [label="B5\l  8: (:=, #2, 153, )\l"];
+    B6 [label="B6\l  9: (*, 153, 153, 507)\l 10: (<=, 507, 152, 508)\l 11: (JPF, 508, 20, )\l"];
+    B7 [label="B7\l 12: (%, 152, 153, 509)\l 13: (==, 509, #0, 510)\l 14: (JPF, 510, 17, )\l"];
+    B8 [label="B8\l 15: (:=, #false, 501, )\l 16: (JP, @500, , )\l"];
+    B9 [label="B9\l 17: (+, 153, #1, 511)\l 18: (:=, 511, 153, )\l 19: (JP, 9, , )\l"];
+    B10 [label="B10\l 20: (:=, #true, 501, )\l 21: (JP, @500, , )\l"];
+  }
+  subgraph "cluster_max" {
+    label="function max";
+    color="#8c959f";
+    B11 [label="B11\l 22: (>, 154, 155, 512)\l 23: (JPF, 512, 27, )\l"];
+    B12 [label="B12\l 24: (:=, 154, 503, )\l 25: (JP, @502, , )\l"];
+    B13 [label="B13 (unreachable)\l 26: (JP, 29, , )\l", style=filled, fillcolor="#eeeeee", fontcolor="#777777"];
+    B14 [label="B14\l 27: (:=, 155, 503, )\l 28: (JP, @502, , )\l"];
+    B15 [label="B15 (unreachable)\l 29: (JP, @502, , )\l", style=filled, fillcolor="#eeeeee", fontcolor="#777777"];
+  }
+  subgraph "cluster_collect" {
+    label="function collect";
+    color="#8c959f";
+    B16 [label="B16\l 30: (:=, #0, 151, )\l 31: (:=, #2, 157, )\l"];
+    B17 [label="B17\l 32: (<=, 157, 156, 513)\l 33: (JPF, 513, 51, )\l"];
+    B18 [label="B18\l 34: (:=, 157, 152, )\l 35: (:=, #37, 500, )\l 36: (JP, 4, , )\l"];
+    B19 [label="B19\l 37: (:=, 501, 514, )\l 38: (JPF, 514, 48, )\l"];
+    B20 [label="B20\l 39: (>=, 151, #0, 515)\l 40: (JPF, 515, 43, )\l"];
+    B21 [label="B21\l 41: (<, 151, #50, 516)\l 42: (JPT, 516, 44, )\l"];
+    B22 [label="B22\l 43: (ERR, #\"line 32: index out of bounds for 'primes'\", , )\l"];
+    B23 [label="B23\l 44: (+, #101, 151, 517)\l 45: (:=, 157, @517, )\l 46: (+, 151, #1, 518)\l 47: (:=, 518, 151, )\l"];
+    B24 [label="B24\l 48: (+, 157, #1, 519)\l 49: (:=, 519, 157, )\l 50: (JP, 32, , )\l"];
+    B25 [label="B25\l 51: (JP, @504, , )\l"];
+  }
+  subgraph "cluster_main" {
+    label="function main";
+    color="#8c959f";
+    B26 [label="B26\l 52: (PRINT, #\"Enter a limit:\", , )\l 53: (INPUT, 100, , )\l 54: (:=, 100, 156, )\l 55: (:=, #57, 504, )\l 56: (JP, 30, , )\l"];
+    B27 [label="B27\l 57: (:=, #0, 158, )\l 58: (:=, #0, 520, )\l"];
+    B28 [label="B28\l 59: (<, 520, #50, 521)\l 60: (JPF, 521, 71, )\l"];
+    B29 [label="B29\l 61: (+, #101, 520, 522)\l 62: (:=, @522, 159, )\l 63: (:=, 158, 154, )\l 64: (:=, 159, 155, )\l 65: (:=, #67, 502, )\l 66: (JP, 22, , )\l"];
+    B30 [label="B30\l 67: (:=, 503, 523, )\l 68: (:=, 523, 158, )\l 69: (+, 520, #1, 520)\l 70: (JP, 59, , )\l"];
+    B31 [label="B31\l 71: (PRINT, #\"largest prime found:\", , )\l 72: (PRINT, 158, , )\l 73: (:=, 151, 160, )\l 74: (PRINT, 160, , )\l 75: (JP, @505, , )\l"];
+  }
+  B1 -> B26 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B3 -> B5 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B3 -> B4 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B4 -> B19 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B5 -> B6;
+  B6 -> B10 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B6 -> B7 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B7 -> B9 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B7 -> B8 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B8 -> B19 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B9 -> B6;
+  B10 -> B19 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B11 -> B14 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B11 -> B12 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B12 -> B30 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B13 -> B15;
+  B14 -> B30 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B15 -> B30 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B16 -> B17;
+  B17 -> B25 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B17 -> B18 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B18 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B19 -> B24 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B19 -> B20 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B20 -> B22 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B20 -> B21 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B21 -> B23 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B21 -> B22 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B23 -> B24;
+  B24 -> B17;
+  B25 -> B27 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B26 -> B16 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B27 -> B28;
+  B28 -> B31 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B28 -> B29 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B29 -> B11 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B30 -> B28;
+  B31 -> B2 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+}

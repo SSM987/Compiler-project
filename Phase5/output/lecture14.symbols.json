@@ -1,0 +1,59 @@
+{
+  "scope": "global",
+  "kind": "global",
+  "level": 0,
+  "line": 1,
+  "symbols": [
+    {
+      "name": "a",
+      "kind": "variable",
+      "type": "int",
+      "line": 2,
+      "column": 1,
+      "uses": 1
+    },
+    {
+      "name": "b",
+      "kind": "variable",
+      "type": "int",
+      "line": 3,
+      "column": 1,
+      "uses": 1
+    },
+    {
+      "name": "c",
+      "kind": "variable",
+      "type": "int",
+      "line": 4,
+      "column": 1,
+      "uses": 1
+    },
+    {
+      "name": "d",
+      "kind": "variable",
+      "type": "int",
+      "line": 5,
+      "column": 1,
+      "uses": 1
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "type": "void",
+      "line": 7,
+      "column": 1,
+      "uses": 0,
+      "parameters": []
+    }
+  ],
+  "children": [
+    {
+      "scope": "function main",
+      "kind": "function",
+      "level": 1,
+      "line": 7,
+      "symbols": [],
+      "children": []
+    }
+  ]
+}

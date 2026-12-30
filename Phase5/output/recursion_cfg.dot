@@ -1,0 +1,62 @@
+digraph CFG {
+  node [shape=box, fontname="Consolas", fontsize=10];
+  edge [fontname="Consolas", fontsize=9];
+  B1 [label="B1\l  1: (:=, #100000, 500, )\l  2: (:=, #4, 503, )\l  3: (JP, 81, , )\l"];
+  B2 [label="B2\l  4: (HALT, , , )\l"];
+  subgraph "cluster_fib" {
+    label="function fib";
+    color="#8c959f";
+    B3 [label="B3\l  5: (<, 100, #2, 504)\l  6: (JPF, 504, 9, )\l"];
+    B4 [label="B4\l  7: (:=, 100, 502, )\l  8: (JP, @501, , )\l"];
+    B5 [label="B5\l  9: (-, 100, #1, 505)\l 10: (:=, 505, 506, )\l 11: (:=, 100, @500, )\l 12: (+, 500, #1, 500)\l 13: (:=, 501, @500, )\l 14: (+, 500, #1, 500)\l 15: (:=, 504, @500, )\l 16: (+, 500, #1, 500)\l 17: (:=, 505, @500, )\l 18: (+, 500, #1, 500)\l 19: (:=, 506, @500, )\l 20: (+, 500, #1, 500)\l 21: (:=, 506, 100, )\l 22: (:=, #24, 501, )\l 23: (JP, 5, , )\l"];
+    B6 [label="B6\l 24: (-, 500, #1, 500)\l 25: (:=, @500, 506, )\l 26: (-, 500, #1, 500)\l 27: (:=, @500, 505, )\l 28: (-, 500, #1, 500)\l 29: (:=, @500, 504, )\l 30: (-, 500, #1, 500)\l 31: (:=, @500, 501, )\l 32: (-, 500, #1, 500)\l 33: (:=, @500, 100, )\l 34: (:=, 502, 507, )\l 35: (:=, 507, 508, )\l 36: (-, 100, #2, 509)\l 37: (:=, 509, 510, )\l 38: (:=, 100, @500, )\l 39: (+, 500, #1, 500)\l 40: (:=, 501, @500, )\l 41: (+, 500, #1, 500)\l 42: (:=, 504, @500, )\l 43: (+, 500, #1, 500)\l 44: (:=, 505, @500, )\l 45: (+, 500, #1, 500)\l 46: (:=, 506, @500, )\l 47: (+, 500, #1, 500)\l 48: (:=, 507, @500, )\l 49: (+, 500, #1, 500)\l 50: (:=, 508, @500, )\l 51: (+, 500, #1, 500)\l 52: (:=, 509, @500, )\l 53: (+, 500, #1, 500)\l 54: (:=, 510, @500, )\l 55: (+, 500, #1, 500)\l 56: (:=, 510, 100, )\l 57: (:=, #59, 501, )\l 58: (JP, 5, , )\l"];
+    B7 [label="B7\l 59: (-, 500, #1, 500)\l 60: (:=, @500, 510, )\l 61: (-, 500, #1, 500)\l 62: (:=, @500, 509, )\l 63: (-, 500, #1, 500)\l 64: (:=, @500, 508, )\l 65: (-, 500, #1, 500)\l 66: (:=, @500, 507, )\l 67: (-, 500, #1, 500)\l 68: (:=, @500, 506, )\l 69: (-, 500, #1, 500)\l 70: (:=, @500, 505, )\l 71: (-, 500, #1, 500)\l 72: (:=, @500, 504, )\l 73: (-, 500, #1, 500)\l 74: (:=, @500, 501, )\l 75: (-, 500, #1, 500)\l 76: (:=, @500, 100, )\l 77: (:=, 502, 511, )\l 78: (+, 508, 511, 512)\l 79: (:=, 512, 502, )\l 80: (JP, @501, , )\l"];
+  }
+  subgraph "cluster_main" {
+    label="function main";
+    color="#8c959f";
+    B8 [label="B8\l 81: (:=, #0, 101, )\l"];
+    B9 [label="B9\l 82: (JPF, #true, 104, )\l"];
+    B10 [label="B10\l 83: (+, 101, #1, 513)\l 84: (:=, 513, 101, )\l 85: (>, 101, #8, 514)\l 86: (JPF, 514, 89, )\l"];
+    B11 [label="B11\l 87: (JP, 104, , )\l"];
+    B12 [label="B12 (unreachable)\l 88: (JP, 103, , )\l", style=filled, fillcolor="#eeeeee", fontcolor="#777777"];
+    B13 [label="B13\l 89: (%, 101, #2, 516)\l 90: (==, 516, #0, 517)\l 91: (:=, 517, 515, )\l 92: (JPF, 515, 95, )\l"];
+    B14 [label="B14\l 93: (!=, 101, #4, 518)\l 94: (:=, 518, 515, )\l"];
+    B15 [label="B15\l 95: (JPF, 515, 98, )\l"];
+    B16 [label="B16\l 96: (JP, 82, , )\l"];
+    B17 [label="B17 (unreachable)\l 97: (JP, 103, , )\l", style=filled, fillcolor="#eeeeee", fontcolor="#777777"];
+    B18 [label="B18\l 98: (:=, 101, 100, )\l 99: (:=, #101, 501, )\l100: (JP, 5, , )\l"];
+    B19 [label="B19\l101: (:=, 502, 519, )\l102: (PRINT, 519, , )\l"];
+    B20 [label="B20\l103: (JP, 82, , )\l"];
+    B21 [label="B21\l104: (JP, @503, , )\l"];
+  }
+  B1 -> B8 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B3 -> B5 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B3 -> B4 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B4 -> B6 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B4 -> B7 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B4 -> B19 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B5 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B6 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B7 -> B6 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B7 -> B7 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B7 -> B19 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B8 -> B9;
+  B9 -> B21 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B9 -> B10 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B10 -> B13 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B10 -> B11 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B11 -> B21;
+  B12 -> B20;
+  B13 -> B15 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B13 -> B14 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B14 -> B15;
+  B15 -> B18 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B15 -> B16 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B16 -> B9;
+  B17 -> B20;
+  B18 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B19 -> B20;
+  B20 -> B9;
+  B21 -> B2 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+}

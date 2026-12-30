@@ -1,0 +1,13 @@
+digraph CFG {
+  node [shape=box, fontname="Consolas", fontsize=10];
+  edge [fontname="Consolas", fontsize=9];
+  B1 [label="B1\l  1: (:=, #3, 500, )\l  2: (JP, 4, , )\l"];
+  B2 [label="B2\l  3: (HALT, , , )\l"];
+  subgraph "cluster_main" {
+    label="function main";
+    color="#8c959f";
+    B3 [label="B3\l  4: (:=, #10, 100, )\l  5: (:=, #2.5, 101, )\l  6: (:=, #true, 112, )\l  7: (:=, #\"NovaScript+\", 113, )\l  8: (*, 100, #2, 501)\l  9: (+, 501, #5, 502)\l 10: (:=, 502, 114, )\l 11: (PRINT, 114, , )\l 12: (PRINT, 113, , )\l 13: (JP, @500, , )\l"];
+  }
+  B1 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B3 -> B2 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+}

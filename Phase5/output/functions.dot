@@ -1,0 +1,57 @@
+digraph CFG {
+  node [shape=box, fontname="Consolas", fontsize=10];
+  edge [fontname="Consolas", fontsize=9];
+  B1 [label="B1\l  1: (:=, #100000, 500, )\l  2: (:=, #4, 508, )\l  3: (JP, 57, , )\l"];
+  B2 [label="B2\l  4: (HALT, , , )\l"];
+  subgraph "cluster_add" {
+    label="function add";
+    color="#8c959f";
+    B3 [label="B3\l  5: (+, 100, 101, 509)\l  6: (:=, 509, 502, )\l  7: (JP, @501, , )\l"];
+  }
+  subgraph "cluster_average" {
+    label="function average";
+    color="#8c959f";
+    B4 [label="B4\l  8: (:=, 102, 100, )\l  9: (:=, 103, 101, )\l 10: (:=, #12, 501, )\l 11: (JP, 5, , )\l"];
+    B5 [label="B5\l 12: (:=, 502, 510, )\l 13: (ITOF, 510, 511, )\l 14: (/, 511, #2.0, 512)\l 15: (:=, 512, 504, )\l 16: (JP, @503, , )\l"];
+  }
+  subgraph "cluster_factorial" {
+    label="function factorial";
+    color="#8c959f";
+    B6 [label="B6\l 17: (<=, 104, #1, 513)\l 18: (JPF, 513, 21, )\l"];
+    B7 [label="B7\l 19: (:=, #1, 506, )\l 20: (JP, @505, , )\l"];
+    B8 [label="B8\l 21: (:=, 104, 514, )\l 22: (-, 104, #1, 515)\l 23: (:=, 515, 516, )\l 24: (:=, 104, @500, )\l 25: (+, 500, #1, 500)\l 26: (:=, 505, @500, )\l 27: (+, 500, #1, 500)\l 28: (:=, 513, @500, )\l 29: (+, 500, #1, 500)\l 30: (:=, 514, @500, )\l 31: (+, 500, #1, 500)\l 32: (:=, 515, @500, )\l 33: (+, 500, #1, 500)\l 34: (:=, 516, @500, )\l 35: (+, 500, #1, 500)\l 36: (:=, 516, 104, )\l 37: (:=, #39, 505, )\l 38: (JP, 17, , )\l"];
+    B9 [label="B9\l 39: (-, 500, #1, 500)\l 40: (:=, @500, 516, )\l 41: (-, 500, #1, 500)\l 42: (:=, @500, 515, )\l 43: (-, 500, #1, 500)\l 44: (:=, @500, 514, )\l 45: (-, 500, #1, 500)\l 46: (:=, @500, 513, )\l 47: (-, 500, #1, 500)\l 48: (:=, @500, 505, )\l 49: (-, 500, #1, 500)\l 50: (:=, @500, 104, )\l 51: (:=, 506, 517, )\l 52: (*, 514, 517, 518)\l 53: (:=, 518, 506, )\l 54: (JP, @505, , )\l"];
+  }
+  subgraph "cluster_greet" {
+    label="function greet";
+    color="#8c959f";
+    B10 [label="B10\l 55: (PRINT, #\"hello from NovaScript+\", , )\l 56: (JP, @507, , )\l"];
+  }
+  subgraph "cluster_main" {
+    label="function main";
+    color="#8c959f";
+    B11 [label="B11\l 57: (:=, #3, 100, )\l 58: (:=, #4, 101, )\l 59: (:=, #61, 501, )\l 60: (JP, 5, , )\l"];
+    B12 [label="B12\l 61: (:=, 502, 519, )\l 62: (:=, 519, 105, )\l 63: (:=, 105, 104, )\l 64: (:=, #66, 505, )\l 65: (JP, 17, , )\l"];
+    B13 [label="B13\l 66: (:=, 506, 520, )\l 67: (PRINT, 520, , )\l 68: (:=, #10, 102, )\l 69: (:=, #20, 103, )\l 70: (:=, #72, 503, )\l 71: (JP, 8, , )\l"];
+    B14 [label="B14\l 72: (:=, 504, 521, )\l 73: (PRINT, 521, , )\l 74: (:=, #76, 507, )\l 75: (JP, 55, , )\l"];
+    B15 [label="B15\l 76: (JP, @508, , )\l"];
+  }
+  B1 -> B11 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B3 -> B5 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B3 -> B12 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B4 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B5 -> B14 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B6 -> B8 [label="false", color="#cf222e", fontcolor="#cf222e"];
+  B6 -> B7 [label="true", color="#2da44e", fontcolor="#2da44e"];
+  B7 -> B9 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B7 -> B13 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B8 -> B6 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B9 -> B9 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B9 -> B13 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B10 -> B15 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+  B11 -> B3 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B12 -> B6 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B13 -> B4 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B14 -> B10 [label="call", style=dashed, color="#0969da", fontcolor="#0969da"];
+  B15 -> B2 [label="return", style=dashed, color="#8250df", fontcolor="#8250df"];
+}

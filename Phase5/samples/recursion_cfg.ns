@@ -1,0 +1,22 @@
+// Recursion, break, continue, short-circuit and if / elif / else
+func int fib(int n) {
+    if (n < 2) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+func main() {
+    int i;
+    i = 0;
+    while (true) {
+        i = i + 1;
+        if (i > 8) {
+            break;
+        } elif (i % 2 == 0 && i != 4) {
+            continue;
+        } else {
+            print(fib(i));
+        }
+    }
+}
