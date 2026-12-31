@@ -1,4 +1,4 @@
-digraph CFG {
+ digraph CFG {
   node [shape=box, fontname="Consolas", fontsize=10];
   edge [fontname="Consolas", fontsize=9];
   B1 [label="B1\l  1: (:=, #3, 500, )\l  2: (JP, 4, , )\l"];
